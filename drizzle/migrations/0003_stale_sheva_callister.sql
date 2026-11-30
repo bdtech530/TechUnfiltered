@@ -1,0 +1,20 @@
+CREATE TABLE "registrations" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"full_name" text NOT NULL,
+	"email" text NOT NULL,
+	"phone" text NOT NULL,
+	"age_range" text NOT NULL,
+	"city" text NOT NULL,
+	"institution" text,
+	"status" text NOT NULL,
+	"interests" text[] DEFAULT ARRAY[]::text[] NOT NULL,
+	"experience_level" text NOT NULL,
+	"expectations" text NOT NULL,
+	"hoped_outcome" text,
+	"attendance" text NOT NULL,
+	"preferred_times" text[] DEFAULT ARRAY[]::text[] NOT NULL,
+	"heard_from" text,
+	"consent" boolean DEFAULT false NOT NULL,
+	"image_consent" boolean DEFAULT false NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);

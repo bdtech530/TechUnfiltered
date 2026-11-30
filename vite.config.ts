@@ -8,7 +8,10 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   nitro: {
-    preset: "vercel",
+    // Netlify builds set NETLIFY=true; use nitro's Netlify preset there so the
+    // client assets land in dist/ and SSR runs as a Netlify Function. Other
+    // environments (e.g. Vercel, see vercel.json) keep the Vercel preset.
+    preset: process.env.NETLIFY ? "netlify" : "vercel",
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
