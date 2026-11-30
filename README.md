@@ -43,3 +43,4 @@ Add these variables to the Vercel **Production** environment (and Preview if nee
 - `ADMIN_SESSION_SECRET` — a random secret of at least 32 characters
 
 Run `npm run db:push` with `DATABASE_URL` set to the Neon database before accepting registrations. Database credentials and admin secrets must remain server-side; do not use `VITE_` prefixes for them.
+# TechUnfiltered
